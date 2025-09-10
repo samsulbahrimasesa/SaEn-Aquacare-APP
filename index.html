@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaEn Aquacare</title>
+    
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #FFFFFF;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .container {
+            text-align: center;
+            background-color: #f0f0f0;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid #ddd;
+            width: 300px;
+        }
+
+        .container-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 2em;
+            margin: 0;
+            margin-bottom: 5px;
+        }
+        
+        h1 span.saen {
+            color: #1A3E73;
+            font-weight: bold;
+        }
+        
+        h1 span.aquacare {
+            color: #4CAF50;
+        }
+
+        .tagline {
+            font-size: 1.1em;
+            color: #555;
+            font-style: italic;
+            margin: 0;
+        }
+
+        .status-box {
+            background-color: #e0e0e0;
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 20px;
+        }
+
+        .status-box p {
+            margin: 0;
+            color: #666;
+            font-weight: bold;
+        }
+
+        #status-connection {
+            color: red;
+            font-weight: bold;
+        }
+        
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px 0;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-top: 15px;
+        }
+        
+        button:hover:not(:disabled) {
+            background-color: #2980b9;
+        }
+        
+        button:disabled {
+            background-color: #aaa;
+            cursor: not-allowed;
+        }
+
+        .control-group {
+            width: 100%;
+            margin-top: 25px;
+        }
+
+        .control-group h2 {
+            font-size: 1.2em;
+            color: #1A3E73;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+
+        .control-buttons {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .control-buttons button {
+            width: 45%;
+        }
+
+        .data-panel {
+            margin-top: 25px;
+            text-align: left;
+            width: 100%;
+        }
+
+        .data-panel h2 {
+            font-size: 1.2em;
+            color: #1A3E73;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+
+        .data-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        #temperature {
+            font-weight: bold;
+            color: #e74c3c;
+        }
+
+        #volume {
+            font-weight: bold;
+            color: #3498db;
+        }
+
+        #tds {
+            font-weight: bold;
+            color: #2ecc71;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="container">
+            <div class="container-header">
+                <h1><span class="saen">bakti BCA</span> <span class="aquacare"></span></h1>
+                <p class="tagline">Teacher Tech Championship</p>
+		<p class="tagline">(Inovasi Dari Timur)</p>
+            </div>
+                <h1><span class="saen">SaEn</span> <span class="aquacare">Aquacare</span></h1>
+                <p class="tagline">Nurturing Aquatic Environments</p>
+            </div>
+            
+            <div class="status-box">
+                <p>Status Koneksi: <span id="status-connection">Tidak Terhubung</span></p>
+            </div>
+
+            <button id="connectBtn">Hubungkan ke Micro:bit</button>
+
+            <div class="control-group">
+                <h2>Kontrol Pompa 1</h2>
+                <div class="control-buttons">
+                    <button id="pump1OnBtn">Hidupkan</button>
+                    <button id="pump1OffBtn">Matikan</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h2>Kontrol Pompa 2</h2>
+                <div class="control-buttons">
+                    <button id="pump2OnBtn">Hidupkan</button>
+                    <button id="pump2OffBtn">Matikan</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h2>Kontrol Servo 1</h2>
+                <div class="control-buttons">
+                    <button id="servo1OpenBtn">Buka</button>
+                    <button id="servo1CloseBtn">Tutup</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h2>Kontrol Servo 2</h2>
+                <div class="control-buttons">
+                    <button id="servo2OpenBtn">Buka</button>
+                    <button id="servo2CloseBtn">Tutup</button>
+                </div>
+            </div>
+
+            <div class="data-panel">
+                <h2>Data Real-time</h2>
+                <div class="data-item">
+                    <span>Suhu:</span>
+                    <span id="temperature">- °C</span>
+                </div>
+                <div class="data-item">
+                    <span>Volume Air:</span>
+                    <span id="volume">- ml</span>
+                </div>
+                <div class="data-item">
+                    <span>TDS:</span>
+                    <span id="tds">- ppm</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const UART_SERVICE_UUID = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
+        const UART_RX_CHARACTERISTIC_UUID = '6e400002-b5a3-f393-e0a9-e50e24dcca9e';
+        const UART_TX_CHARACTERISTIC_UUID = '6e400003-b5a3-f393-e0a9-e50e24dcca9e';
+        
+        let uartTxCharacteristic;
+        let uartRxCharacteristic;
+
+        const connectBtn = document.getElementById('connectBtn');
+        const statusConnection = document.getElementById('status-connection');
+        const pump1OnBtn = document.getElementById('pump1OnBtn');
+        const pump1OffBtn = document.getElementById('pump1OffBtn');
+        const pump2OnBtn = document.getElementById('pump2OnBtn');
+        const pump2OffBtn = document.getElementById('pump2OffBtn');
+        const servo1OpenBtn = document.getElementById('servo1OpenBtn');
+        const servo1CloseBtn = document.getElementById('servo1CloseBtn');
+        const servo2OpenBtn = document.getElementById('servo2OpenBtn');
+        const servo2CloseBtn = document.getElementById('servo2CloseBtn');
+        const temperatureDisplay = document.getElementById('temperature');
+        const volumeDisplay = document.getElementById('volume');
+        const tdsDisplay = document.getElementById('tds');
+
+        async function sendCommand(command) {
+            if (!uartTxCharacteristic) {
+                console.error('Micro:bit tidak terhubung.');
+                return;
+            }
+            try {
+                const encoder = new TextEncoder('utf-8');
+                const data = encoder.encode(command + '\n');
+                await uartTxCharacteristic.writeValue(data);
+                console.log(`Perintah dikirim: ${command}`);
+            } catch (error) {
+                console.error('Gagal mengirim perintah:', error);
+            }
+        }
+
+        function handleUartNotification(event) {
+            const value = event.target.value;
+            const decoder = new TextDecoder('utf-8');
+            const receivedData = decoder.decode(value).trim();
+            console.log(`Data diterima: ${receivedData}`);
+            
+            // Memproses data berdasarkan awalan huruf
+            if (receivedData.startsWith('T')) {
+                const tempValue = receivedData.substring(1);
+                temperatureDisplay.textContent = `${tempValue} °C`;
+            } else if (receivedData.startsWith('V')) {
+                const volValue = receivedData.substring(1);
+                volumeDisplay.textContent = `${volValue} ml`;
+            } else if (receivedData.startsWith('D')) {
+                const tdsValue = receivedData.substring(1);
+                tdsDisplay.textContent = `${tdsValue} ppm`;
+            }
+        }
+
+        async function connectToMicrobit() {
+            try {
+                statusConnection.textContent = 'Mencari...';
+                const device = await navigator.bluetooth.requestDevice({
+                    filters: [{ services: [UART_SERVICE_UUID] }]
+                });
+
+                statusConnection.textContent = 'Menghubungkan...';
+                const server = await device.gatt.connect();
+
+                statusConnection.textContent = 'Mendapatkan layanan...';
+                const service = await server.getPrimaryService(UART_SERVICE_UUID);
+
+                statusConnection.textContent = 'Mendapatkan karakteristik...';
+                uartTxCharacteristic = await service.getCharacteristic(UART_TX_CHARACTERISTIC_UUID);
+                uartRxCharacteristic = await service.getCharacteristic(UART_RX_CHARACTERISTIC_UUID);
+
+                await uartRxCharacteristic.startNotifications();
+                uartRxCharacteristic.addEventListener('characteristicvaluechanged', handleUartNotification);
+
+                statusConnection.textContent = 'Terhubung!';
+                
+                device.addEventListener('gattserverdisconnected', () => {
+                    statusConnection.textContent = 'Terputus';
+                    console.log('Koneksi terputus.');
+                });
+
+            } catch (error) {
+                console.error('Koneksi gagal:', error);
+                statusConnection.textContent = `Gagal Terhubung`;
+            }
+        }
+
+        connectBtn.addEventListener('click', connectToMicrobit);
+
+        pump1OnBtn.addEventListener('click', () => sendCommand('pump1_on'));
+        pump1OffBtn.addEventListener('click', () => sendCommand('pump1_off'));
+
+        pump2OnBtn.addEventListener('click', () => sendCommand('pump2_on'));
+        pump2OffBtn.addEventListener('click', () => sendCommand('pump2_off'));
+
+        servo1OpenBtn.addEventListener('click', () => sendCommand('servo1_open'));
+        servo1CloseBtn.addEventListener('click', () => sendCommand('servo1_close'));
+
+        servo2OpenBtn.addEventListener('click', () => sendCommand('servo2_open'));
+        servo2CloseBtn.addEventListener('click', () => sendCommand('servo2_close'));
+    </script>
+</body>
+</html>
